@@ -2,9 +2,9 @@
 .env
 .env.*
 !.env.example
-# vendor skill folders are junctions to .agents/skills; recreate with: python scripts/harness_lint.py --doctor --relink
-.claude/skills/
-.agent/skills/
+# vendor skill folders are junctions (symbolic links on macOS and Linux, which git sees as files, so no trailing slash) to .agents/skills; recreate with: python scripts/harness_lint.py --doctor --relink
+.claude/skills
+.agent/skills
 # BMAD personal layers (team files are committed)
 _bmad/config.user.toml
 _bmad/custom/*.user.toml
