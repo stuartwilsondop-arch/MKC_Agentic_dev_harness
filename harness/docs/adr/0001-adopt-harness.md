@@ -4,7 +4,7 @@
 
 ## Context
 
-Coding agents follow prose only as long as it is in context and uncontradicted. Three earlier MKC projects each re-derived the same working method by hand and drifted: rulebooks outgrew their caps, skills were visible to one vendor only, gates existed as text, conversations stayed in vendor folders. The kit at github.com/mattgtwk/MKC_Agentic_dev_harness distils what held up.
+Coding agents follow prose only as long as it is in context and uncontradicted. Three earlier MKC projects each re-derived the same working method by hand and drifted: rulebooks outgrew their caps, skills were visible to one vendor only, gates existed as text, conversations stayed in vendor folders. The kit at github.com/stuartwilsondop-arch/MKC_Agentic_dev_harness distils what held up.
 
 ## Decision
 

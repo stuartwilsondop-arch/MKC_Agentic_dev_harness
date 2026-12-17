@@ -2,7 +2,7 @@
 
 You are a coding agent (Claude Code, Codex, Antigravity, Cursor, Copilot, Gemini CLI or another) working with a person in a new project folder, empty or holding files not yet under git, or in a repository this kit already bootstrapped (see **Already a harness?** below). This file is all you need: it names where the kit lives and how to get every tool, starting from a machine with nothing installed. Follow the steps in order. Each step ends with a check; do not move on until it passes. Ask the person only where a step says to. When a check fails or your host refuses a command, find the symptom in **When a step fails** at the end, tell the person what happened, offer the options listed there, and do what they choose. Never reword a refused command to get it past your host: steps 4 and 6 install third-party code and arm the guards that police you, and a host that refuses them is right to. Everything you create is committed to the project; nothing of record is left in your vendor's home folder.
 
-**The kit:** https://github.com/mattgtwk/MKC_Agentic_dev_harness (public). Its `harness/` folder mirrors the target repository root; `harness/docs/HARNESS.md` explains the result in one page. This file is `BOOTSTRAP.md` at the root of that repository; the raw URL is https://raw.githubusercontent.com/mattgtwk/MKC_Agentic_dev_harness/main/BOOTSTRAP.md.
+**The kit:** https://github.com/stuartwilsondop-arch/MKC_Agentic_dev_harness (public). Its `harness/` folder mirrors the target repository root; `harness/docs/HARNESS.md` explains the result in one page. This file is `BOOTSTRAP.md` at the root of that repository; the raw URL is https://raw.githubusercontent.com/stuartwilsondop-arch/MKC_Agentic_dev_harness/main/BOOTSTRAP.md.
 
 **Three things this harness always does.** Each is a rule in `AGENTS.md` Part A, enforced as that rule states: the first two by lint checks, the third by the open and close skills and the push gate on session logs. Hold them through every step below and in every session after.
 
@@ -14,7 +14,7 @@ You are a coding agent (Claude Code, Codex, Antigravity, Cursor, Copilot, Gemini
 
 - No `AGENTS.md`: run the steps below.
 - It has a `harness-constitution v` line (line 3, unless the project moved it) but no `docs/sessions/session_*.md` yet (step 8 writes the first): a bootstrap stopped part way. Resume at the first step whose check fails.
-- It has that line and a session log: the kit already bootstrapped this repository, so of steps 0 to 10 run only step 0 (check, and install what is missing). If `git config core.hooksPath` does not print `.githooks`, this is a fresh clone: run **Fresh clone of a bootstrapped repository** first. Then fetch https://raw.githubusercontent.com/mattgtwk/MKC_Agentic_dev_harness/main/UPGRADE.md, tell the person their version and the newest entry there, and follow it; if their version (without a `-local.N` suffix) is already the newest, say so and stop.
+- It has that line and a session log: the kit already bootstrapped this repository, so of steps 0 to 10 run only step 0 (check, and install what is missing). If `git config core.hooksPath` does not print `.githooks`, this is a fresh clone: run **Fresh clone of a bootstrapped repository** first. Then fetch https://raw.githubusercontent.com/stuartwilsondop-arch/MKC_Agentic_dev_harness/main/UPGRADE.md, tell the person their version and the newest entry there, and follow it; if their version (without a `-local.N` suffix) is already the newest, say so and stop.
 - It has no such line anywhere: the repository has its own instructions. Stop and ask the person before changing anything.
 
 ## 0. Environment: check, then install only what is missing
@@ -58,19 +58,19 @@ Clone the kit beside the project and copy its `harness/` contents, including the
 
 bash or zsh:
 ```
-git clone --depth 1 https://github.com/mattgtwk/MKC_Agentic_dev_harness ../_harness_kit
+git clone --depth 1 https://github.com/stuartwilsondop-arch/MKC_Agentic_dev_harness ../_harness_kit
 cp -a ../_harness_kit/harness/. .
 rm -rf ../_harness_kit
 ```
 
 PowerShell:
 ```
-git clone --depth 1 https://github.com/mattgtwk/MKC_Agentic_dev_harness ..\_harness_kit
+git clone --depth 1 https://github.com/stuartwilsondop-arch/MKC_Agentic_dev_harness ..\_harness_kit
 Copy-Item -Path ..\_harness_kit\harness\* -Destination . -Recurse -Force
 Remove-Item ..\_harness_kit -Recurse -Force
 ```
 
-(`Copy-Item` with `*` includes dotfiles. If git is somehow unavailable, download https://github.com/mattgtwk/MKC_Agentic_dev_harness/archive/refs/heads/main.zip and copy its `harness/` folder the same way.) Then:
+(`Copy-Item` with `*` includes dotfiles. If git is somehow unavailable, download https://github.com/stuartwilsondop-arch/MKC_Agentic_dev_harness/archive/refs/heads/main.zip and copy its `harness/` folder the same way.) Then:
 
 ```
 python scripts/harness_lint.py --selftest
@@ -137,7 +137,7 @@ uv run .agents/skills/bmad/scripts/setup.py --project-root . --skill .agents/ski
 
 If the status JSON still lists `pending_questions` (a module newer than this table), answer them the same way; decline any offer to update skills during bootstrap. `custom_unused` must be empty: an entry there is an override of a skill BMAD no longer ships. Then `python scripts/harness_lint.py --doctor` confirms every key in `_bmad/custom/*.toml` exists in the installed `customize.toml` files. If a name differs, edit the override to the installed name and say so in the session log.
 
-If the project has a user interface (web, app or anything with screens), also install the kit's design rulebook: `npx skills add mattgtwk/MKC_Agentic_dev_harness -a codex -s interfaces-design-bible -y`. If the project produces client-facing deliverables (reports, proposals, board papers), also install the executive-panel review: `npx skills add mattgtwk/MKC_Agentic_dev_harness -a codex -s open-executive -y`. Skip either otherwise and say which you chose in the session log.
+If the project has a user interface (web, app or anything with screens), also install the kit's design rulebook: `npx skills add stuartwilsondop-arch/MKC_Agentic_dev_harness -a codex -s interfaces-design-bible -y`. If the project produces client-facing deliverables (reports, proposals, board papers), also install the executive-panel review: `npx skills add stuartwilsondop-arch/MKC_Agentic_dev_harness -a codex -s open-executive -y`. Skip either otherwise and say which you chose in the session log.
 
 Check: `git status --porcelain` lists only `_bmad/`, `.agents/skills/*` and `skills-lock.json` as new, and BMAD's own resolver shows the constitution in the PM persona:
 

@@ -1,6 +1,6 @@
 # UPGRADE.md: bring a bootstrapped harness up to date
 
-You are an agent in a repository that was bootstrapped from this kit (github.com/mattgtwk/MKC_Agentic_dev_harness). Each version is a git tag, so a kit file as it was at a version is at `https://raw.githubusercontent.com/mattgtwk/MKC_Agentic_dev_harness/v<X.Y.Z>/<path>`, and the newest at `.../main/<path>`. Kit paths under `harness/` land at the repository root, so kit `harness/scripts/harness_lint.py` is your `scripts/harness_lint.py`.
+You are an agent in a repository that was bootstrapped from this kit (github.com/stuartwilsondop-arch/MKC_Agentic_dev_harness). Each version is a git tag, so a kit file as it was at a version is at `https://raw.githubusercontent.com/stuartwilsondop-arch/MKC_Agentic_dev_harness/v<X.Y.Z>/<path>`, and the newest at `.../main/<path>`. Kit paths under `harness/` land at the repository root, so kit `harness/scripts/harness_lint.py` is your `scripts/harness_lint.py`.
 
 ## Procedure
 
@@ -39,7 +39,7 @@ You are an agent in a repository that was bootstrapped from this kit (github.com
 ## v1.4.0 (2026-11-14)
 
 - **Rule.** `harness-close` step 1 asks the person whether to run an optional adversarial security check; the outcome, or the decline, goes in the commit body as `Security:`. Enforced by convention. Part A section 8 changes, which step 4 carries in. Re-copy `.agents/skills/harness-close/SKILL.md` and `docs/HARNESS.md`.
-- **Optional, skip at upgrade.** The check itself: `npx skills add mattgtwk/MKC_Agentic_dev_harness -a codex -s adversarial-security -y`. Close offers to install it the first time the person says yes.
+- **Optional, skip at upgrade.** The check itself: `npx skills add stuartwilsondop-arch/MKC_Agentic_dev_harness -a codex -s adversarial-security -y`. Close offers to install it the first time the person says yes.
 - Check: step 1 of the harness-close skill mentions `adversarial-security`.
 
 ## v1.3.0 (2026-10-24)
@@ -48,8 +48,8 @@ You are an agent in a repository that was bootstrapped from this kit (github.com
 - **Procedure.** A promoted lesson names its evidence, and a lesson whose cause was not isolated is recorded as `- none: confounded: <lesson>`. Why: the push gate checked that a lesson reached its owner, not that it was true. Enforced by convention; the gate does not read the evidence line. Re-copy `.agents/skills/harness-close/SKILL.md` and `docs/sessions/README.md`.
 - **Doc.** A memory `description:` names the situation an agent needs the page in. Re-copy `docs/memory/README.md`.
 - **Doc.** A code knowledge graph (graphify) is an upgrade path with a trigger; the in-loop hook vs git/CI trade-off is stated; upgrades point here. Re-copy `docs/HARNESS.md`.
-- **Optional, projects with a user interface.** The kit's design rulebook: `npx skills add mattgtwk/MKC_Agentic_dev_harness -a codex -s interfaces-design-bible -y`.
-- **Optional, projects with client-facing deliverables.** The executive-panel review: `npx skills add mattgtwk/MKC_Agentic_dev_harness -a codex -s open-executive -y`. A project that already carries a hand-copied `open-executive` folder, absent from `skills-lock.json`, asks the person: keep it as it is (unpinned), or move its project-specific rules (jurisdiction, file paths, review order) into Part B, delete the folder and install this one.
+- **Optional, projects with a user interface.** The kit's design rulebook: `npx skills add stuartwilsondop-arch/MKC_Agentic_dev_harness -a codex -s interfaces-design-bible -y`.
+- **Optional, projects with client-facing deliverables.** The executive-panel review: `npx skills add stuartwilsondop-arch/MKC_Agentic_dev_harness -a codex -s open-executive -y`. A project that already carries a hand-copied `open-executive` folder, absent from `skills-lock.json`, asks the person: keep it as it is (unpinned), or move its project-specific rules (jurisdiction, file paths, review order) into Part B, delete the folder and install this one.
 - Check: step 6 of the harness-close skill mentions `confounded`; `skills-lock.json` lists each optional skill installed.
 
 ## v1.2.0 (2026-10-07)
