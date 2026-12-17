@@ -13,6 +13,13 @@ You are an agent in a repository that was bootstrapped from this kit (github.com
 7. Run each entry's Check, then `python scripts/harness_lint.py --doctor --relink` and `python scripts/harness_lint.py` (0 errors).
 8. In the session log, list each entry as applied or skipped, with the reason. Branch, commit and push as for any change; it is a tooling change if a script was re-copied.
 
+## v1.6.1 (2026-12-17)
+
+- **Fix.** The git hooks were stored without the execute bit, so on macOS and Linux git skipped them without a message and no commit or push was checked. Run `git update-index --chmod=+x .githooks/pre-commit .githooks/pre-push` and `chmod +x .githooks/*`, and commit the mode change.
+- **Fix.** `.gitignore` ignored `.claude/skills/` and `.agent/skills/` with a trailing slash, which matches only directories; on macOS and Linux the relinked folders are symbolic links, so `git add -A` would commit links to an absolute path in the person's home folder. Remove the two trailing slashes. If either link is already tracked, `git rm --cached` it.
+- **Fix.** CI was red on a project with no tests yet (pytest exits 5 when it collects nothing), and the ratchet only warned when the coverage report was missing. Re-copy `scripts/harness_lint.py` (a missing report is now an ERROR once floors are set). In `.github/workflows/harness-gates.yml`, move `actions/checkout` and `actions/setup-python` to `@v7` (Node 24; v4 and v5 run on deprecated Node 20) and wrap your test command as the kit's file does, keeping your command.
+- Check: `ls -l .githooks` shows `x` on both hooks and committing a 900-byte `docs/memory/x.md` is refused (then delete it); `git check-ignore .claude/skills .agent/skills` prints both; all three selftests print their OK line.
+
 ## v1.6.0 (2026-12-08)
 
 - **Rule.** Skills live in `.agents/skills/` and nowhere else, and a skill holds no memory. The new check `skills-home` refuses a `.claude/skills` or `.agent/skills` that is a real directory (in CI, where the links do not exist, that means a skill was committed there) and a `memory/` folder inside one of the repository's own skills. Part A sections 2 and 7 change, which step 4 carries in. Re-copy `scripts/harness_lint.py`, `docs/memory/README.md` and `docs/HARNESS.md`. This entry may edit skills and records: follow the vendor-folder and skill-memory recipe in step 8 of the kit's `BOOTSTRAP.md`.

@@ -742,7 +742,10 @@ def ratchet(root: Path, coverage_xml: str, update: bool, force: bool) -> Report:
         baseline = {}
     xml = root / (coverage_xml or baseline.get("coverage_xml") or "coverage.xml")
     if not xml.is_file():
-        rep.warn("ratchet", f"{xml.name} not found; the check did not run")
+        if any(isinstance(baseline.get(k), (int, float)) for k in ("line_pct", "branch_pct")) and not update:
+            rep.err("ratchet", f"{xml.name} not found but coverage floors are set; the tests did not report coverage")
+        else:
+            rep.warn("ratchet", f"{xml.name} not found; the check did not run")
         return rep
     text = read(xml)
     main_floors: dict = {}
@@ -997,6 +1000,11 @@ def selftest() -> int:
         make_fixture(root, today)
         (root / "coverage.xml").write_text('<coverage line-rate="0.5" branch-rate="0.4"/>', encoding="utf-8")
         case("ratchet: no baseline -> WARN", "WARN" in ratchet(root, "", False, False).levels("ratchet"))
+        (root / "coverage.xml").unlink()
+        case("ratchet: no report, no floors -> WARN", "WARN" in ratchet(root, "", False, False).levels("ratchet"))
+        (root / "coverage_baseline.json").write_text('{"line_pct": 60.0, "branch_pct": 30.0}', encoding="utf-8")
+        case("ratchet: no report with floors set -> ERROR", "ERROR" in ratchet(root, "", False, False).levels("ratchet"))
+        (root / "coverage.xml").write_text('<coverage line-rate="0.5" branch-rate="0.4"/>', encoding="utf-8")
         (root / "coverage_baseline.json").write_text('{"line_pct": 60.0, "branch_pct": 30.0}', encoding="utf-8")
         case("ratchet: line below floor -> ERROR", "ERROR" in ratchet(root, "", False, False).levels("ratchet"))
         (root / "coverage_baseline.json").write_text('{"line_pct": 40.0, "branch_pct": 50.0}', encoding="utf-8")

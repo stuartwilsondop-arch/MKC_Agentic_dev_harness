@@ -8,16 +8,21 @@ jobs:
   gates:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Harness lint
         run: python scripts/harness_lint.py
       - name: Tests
         # Fill in bootstrap step 6. Must write a Cobertura XML at the path named in coverage_baseline.json.
-        run: <TEST_COMMAND>
+        # Exit 5 is pytest's "no tests collected": passed with a warning until the first test exists.
+        # Once coverage floors are set, the ratchet below refuses a missing report, so losing every test still fails.
+        run: |
+          rc=0
+          <TEST_COMMAND> || rc=$?
+          if [ "$rc" -eq 5 ]; then echo "::warning::no tests collected yet"; else exit "$rc"; fi
       - name: Coverage ratchet
         run: python scripts/harness_lint.py --ratchet
